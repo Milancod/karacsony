@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Anya karácsonyi rejtvénye</title>
+<title>Anci karácsonyi rejtvénye</title>
 <meta name="claude:search" content="Karácsonyi ajándékoldal magyarul: piros, hópelyhes csomagolópapíros, masnis kezdőképernyő, egy hétkérdéses családi rejtvény saját billentyűzettel, majd egy kinyitható boríték meglepetéssel. Christmas gift reveal page with a Hungarian mini word puzzle and an animated envelope.">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Sofia+Sans+Extra+Condensed:wght@800&family=Sofia+Sans:wght@400;600;800&display=swap" rel="stylesheet">
@@ -74,7 +74,7 @@ section{position:relative;min-height:100%;min-height:100svh}
   <path d="M26 40C40 14 90 24 126 56M304 40c-14-26-64-16-100 16" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
   <rect x="140" y="74" width="50" height="54" rx="15" fill="#fff0cf"/><path d="M153 84q-5 17 0 34M177 84q5 17 0 34" fill="none" stroke="#d3b06a" stroke-width="4" stroke-linecap="round"/></svg>
  <div class="fall" id="snow" aria-hidden="true"></div>
- <div class="tag"><h1><span>Boldog karácsonyt,</span><span>drága Anya!</span></h1>
+ <div class="tag"><h1><span>Boldog karácsonyt,</span><span>drága Anci!</span></h1>
   <p>Hét kérdés vár rád. A végén kiderül, mit rejt a csomag.</p>
   <button class="go" id="go">Kibontom</button></div>
 </section>
@@ -147,7 +147,7 @@ section{position:relative;min-height:100%;min-height:100svh}
 </style>
 <section id="gift" hidden>
  <h2 id="gt">Megfejtetted!</h2>
- <button class="env" id="env" aria-label="A boríték kinyitása"><span class="bk"></span><span class="tkt" id="peek"></span><span class="fr"><span id="cim">Anyának</span></span><span class="fl"></span><span class="se"><svg viewBox="0 0 40 40"><use href="#k"/></svg></span></button>
+ <button class="env" id="env" aria-label="A boríték kinyitása"><span class="bk"></span><span class="tkt" id="peek"></span><span class="fr"><span id="cim">Ancinak</span></span><span class="fl"></span><span class="se"><svg viewBox="0 0 40 40"><use href="#k"/></svg></span></button>
  <div id="out" hidden></div>
  <p id="gp">Koppints a borítékra!</p>
  <button id="re" hidden>Újrajátszom</button>
@@ -167,7 +167,7 @@ const SZAVAK=[
  ['TIMIKE',0,'Volt róla kitéve gyerekkori képem.'],
  ['BUNDÁS KENYÉR',4,'Kedvenc reggelink.'],
  ['SANYI',0,'Kinek a pohara a legjobb a házban?']].map(([w,k,q])=>[w.replace(' ',''),k,q,w.indexOf(' ')]);
-const VOUCHER=`<div class="v"><div><svg viewBox="0 0 240 250"><use href="#tub"/></svg></div><div><p>Utalvány Anyának</p><strong>Kerámia-<br>festés</strong><p>Két főre. Válassz ki egy darabot, és fesd olyanra, amilyenre csak szeretnéd.</p></div></div>`;
+const VOUCHER=`<div class="v"><div><svg viewBox="0 0 240 250"><use href="#tub"/></svg></div><div><p>Utalvány Ancinak</p><strong>Kerámia-<br>festés</strong><p>Két főre. Válassz ki egy darabot, és fesd olyanra, amilyenre csak szeretnéd.</p></div></div>`;
 const KULCS='anya-rejtveny-1';
 /* ========================================= */
 
@@ -239,7 +239,7 @@ function gift(){
 $('env').onclick=()=>{const e=$('env');if(e.classList.contains('o1'))return;
  e.classList.add('o1');$('gp').textContent='';
  later(()=>e.classList.add('o2'),700);
- later(()=>{$('gift').classList.add('end');$('out').hidden=false;$('gt').textContent='Irány alkotni, Anya!';$('gp').textContent='Boldog karácsonyt! Szeretlek!';$('re').hidden=false},1900)};
+ later(()=>{$('gift').classList.add('end');$('out').hidden=false;$('gt').textContent='Irány alkotni, Anci!';$('gp').textContent='Boldog karácsonyt! Szeretlek!';$('re').hidden=false},1900)};
 $('re').onclick=()=>{try{localStorage.removeItem(KULCS)}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname);location.reload()};
 
 fit();if(location.hash==='#boritek'||st.done.length===SZAVAK.length)gift();else if(st.on)game();
