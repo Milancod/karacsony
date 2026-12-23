@@ -165,7 +165,6 @@ const SZAVAK=[
  ['STEVE GÁSPÁR',10,'A „Boldog szülinapot” dal előadója. Nem Palika és Pali, de hasonló figura.'],
  ['KOCKANÁRI',5,'A játék, amiben a legjobb vagy.']].map(([w,k,q])=>[w.replace(' ',''),k,q,w.indexOf(' ')]);
 const VOUCHER=`<div class="v"><div><svg viewBox="0 0 240 250"><use href="#tub"/></svg></div><div><p>Utalvány Apcinak</p><strong>VIP mozi élmény</strong><p>Egy nagy kajálás és egy jó film Pesten, együtt.</p></div></div>`;
-const KULCS='apa-rejtveny-3';
 /* ========================================= */
 
 const $=i=>document.getElementById(i),later=(f,t)=>setTimeout(f,t);
@@ -174,8 +173,7 @@ $('tk').innerHTML=[[60,8],[100,-4],[138,8],[36,34],[78,28],[118,24],[158,34],[20
 const drop=(n,a,b)=>Array.from({length:n},(_,i)=>{const s=18+Math.random()*22,d=a+Math.random()*b;return `<svg viewBox="0 0 40 40" style="left:${(i+Math.random())*100/n}%;width:${s}px;animation-duration:${d}s;animation-delay:${-Math.random()*d}s"><use href="#k"/></svg>`}).join('');
 $('snow').innerHTML=Array.from({length:26},(_,i)=>{const d=8+Math.random()*9,z=4+Math.random()*7;return `<i style="left:${(i+Math.random())*100/26}%;width:${z}px;height:${z}px;animation-duration:${d}s;animation-delay:${-Math.random()*d}s"></i>`}).join('');
 let st={done:[],l:SZAVAK.map(w=>Array(w[0].length).fill('')),on:0},r=0,c=0,busy=false;
-try{const o=JSON.parse(localStorage.getItem(KULCS));if(o&&o.l.every((x,i)=>x.length===SZAVAK[i][0].length)&&o.l.length===SZAVAK.length)st=o}catch(e){}
-const save=()=>{try{localStorage.setItem(KULCS,JSON.stringify(st))}catch(e){}};
+const save=()=>{}; // frissítéskor mindig elölről indul
 const isDone=i=>st.done.includes(i);
 
 $('grid').innerHTML=SZAVAK.map(([w,k,,sp],i)=>`<div class="row" data-i="${i}"><b class="n">${i+1}</b>${[...w].map((_,j)=>`<b data-j="${j}" class="${j===k?'key':''}${j===sp?' sp':''}"></b>`).join('')}</div>`).join('');
@@ -240,9 +238,9 @@ $('env').onclick=()=>{const e=$('env');if(e.classList.contains('o1'))return;
  e.classList.add('o1');$('gp').textContent='';
  later(()=>e.classList.add('o2'),700);
  later(()=>{$('gift').classList.add('end');$('out').hidden=false;$('gt').textContent='Irány a mozi, Apci!';$('gp').textContent='Boldog karácsonyt! Szeretlek!';$('re').hidden=false},1900)};
-$('re').onclick=()=>{try{localStorage.removeItem(KULCS)}catch(e){}if(location.hash)history.replaceState(null,'',location.pathname);location.reload()};
+$('re').onclick=()=>location.reload();
 
-fit();if(location.hash==='#boritek'||st.done.length===SZAVAK.length)gift();else if(st.on)game();
+fit();
 }
 </script>
 </body>
